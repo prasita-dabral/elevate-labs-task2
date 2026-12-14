@@ -1,0 +1,21 @@
+// Create each block separately in Power BI
+
+// New table
+Date = ADDCOLUMNS(
+    CALENDAR(DATE(2014,1,1), DATE(2017,12,31)),
+    "Year", YEAR([Date]),
+    "Month No", MONTH([Date]),
+    "Month", FORMAT([Date], "MMM")
+)
+
+// New measures
+Total Sales = SUM(Orders[sales])
+Total Profit = SUM(Orders[profit])
+Profit Margin = DIVIDE([Total Profit], [Total Sales])
+Total Orders = DISTINCTCOUNT(Orders[order_id])
+
+// New column on Orders
+Discount Band = SWITCH(TRUE(),
+    Orders[discount] = 0, "1. None",
+    Orders[discount] <= 0.2, "2. Up to 20%",
+    "3. Over 20%")
